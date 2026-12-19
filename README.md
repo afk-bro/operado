@@ -1,88 +1,71 @@
-# opero
+# Operado
 
-A personal work management application designed to organize, manage, and interact with workplace information through a centralized interface.
+Operado is a mobile-first workplace information app for building operators. It helps operators find a building, look up its contractors and services, and maintain contact information from a phone or desktop.
 
-The application aims to simplify working with spreadsheets, documents, and operational data by transforming them into structured, searchable, and editable interfaces.
+## Product direction
 
-## Project Goals
+- Buildings are the primary way to navigate the app.
+- Contractors can serve multiple buildings.
+- Contractor and contact details should be reusable; services and notes can be specific to a building.
+- Existing Excel workbooks are an import source. Daily use should not require navigating worksheet tabs.
+- Phone use is a first-class requirement: prioritize readable layouts, touch-friendly controls, quick search, and simple editing.
 
-- Import and process Excel workbooks.
-- Transform spreadsheet data into user-friendly interfaces.
-- View, search, filter, and edit imported information.
-- Maintain structured records in a centralized database.
-- Export modified information back into Excel.
-- Build a modular foundation for additional workplace management tools.
+## Current stage
 
-## Technology Stack
+The project is establishing its application foundation and core workflow. The UI currently has a basic app shell and placeholder routes. Database and Excel integrations are planned after the building and contractor records are defined.
+
+## Technology
 
 | Technology | Purpose |
 |---|---|
-| Next.js | Application framework |
-| React | UI development |
-| TypeScript | Programming language |
-| Tailwind CSS | Styling |
-| shadcn/ui | UI components |
-| AG Grid | Data tables |
-| Supabase | Database and file storage |
-| ExcelJS | Excel processing |
-| Zod | Data validation |
-| Vercel | Deployment |
+| Next.js App Router | Application framework |
+| React and TypeScript | UI and application code |
+| Tailwind CSS and shadcn/ui | Styling and components |
+| Lucide | Icons |
+| AG Grid Community | Data tables where appropriate |
+| Supabase | Planned database and file storage |
+| ExcelJS | Planned workbook import and export |
+| Zod | Planned runtime validation |
+| pnpm | Package management |
 
-## Project Structure
+## Repository layout
 
 ```text
-work-management-system/
-├── public/
-├── src/
-│   ├── app/
-│   ├── components/
-│   ├── features/
-│   ├── lib/
-│   ├── hooks/
-│   └── types/
+.
 ├── README.md
-└── package.json
+└── opero/
+    ├── AGENTS.md
+    ├── public/
+    ├── src/
+    │   ├── app/
+    │   ├── components/
+    │   ├── features/
+    │   ├── hooks/
+    │   ├── lib/
+    │   └── types/
+    ├── package.json
+    └── pnpm-lock.yaml
 ```
 
-## Getting Started
+## Getting started
 
-### Prerequisites
-
-- Node.js (LTS)
-- pnpm
-- Supabase account
-
-### Installation
+From the repository root:
 
 ```bash
-git clone <repository-url>
-cd work-management-system
+cd opero
 pnpm install
 pnpm dev
 ```
 
-Open http://localhost:3000 to access the application.
+Open http://localhost:3000.
 
-## Development Roadmap
+## Development principles
 
-- [ ] Initialize application and project structure.
-- [ ] Establish UI design system.
-- [ ] Configure Supabase.
-- [ ] Implement Excel file uploads.
-- [ ] Implement Excel data extraction and validation.
-- [ ] Build interactive data tables.
-- [ ] Implement data editing and persistence.
-- [ ] Implement Excel export functionality.
+- Build and review one focused slice at a time.
+- Design phone workflows first, then extend them for larger screens.
+- Keep business logic out of presentation components where practical.
+- Use Server Components by default and add client-side behavior only when needed.
+- Preserve source workbook data during future imports.
+- Avoid adding dependencies or integrations before the relevant product stage.
 
-## Development Principles
-
-- Maintain modular, reusable components.
-- Use TypeScript throughout the application.
-- Prioritize clean, maintainable architecture.
-- Validate imported data before database insertion.
-- Preserve original uploaded files.
-- Prioritize usability and consistency in the interface.
-
-## License
-
-Private project. Not intended for public distribution.
+The detailed contributor and agent guidance is in [`opero/AGENTS.md`](opero/AGENTS.md).

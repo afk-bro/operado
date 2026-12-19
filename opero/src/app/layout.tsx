@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Opero | Work Management",
-    template: "%s | Opero",
+    default: "Operado | Work Management",
+    template: "%s | Operado",
   },
-  description: "Organize workplace information and workbooks in Opero.",
+  description: "Organize workplace information and workbooks in Operado.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

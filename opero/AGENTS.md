@@ -4,7 +4,7 @@
 
 ## 1. Project Overview
 
-Opero is a mobile-first workplace information app for building operators.
+Operado is a mobile-first workplace information app for building operators.
 
 Its primary workflow is to find a building, look up its contractors, services, and contact details, then maintain those records from a phone or desktop.
 

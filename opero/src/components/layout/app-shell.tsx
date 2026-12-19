@@ -16,12 +16,12 @@ export function AppShell({ children }: AppShellProps) {
           <Link
             href="/"
             className="inline-flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Opero home"
+            aria-label="Operado home"
           >
             <span className="grid size-9 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
               <PanelsTopLeft aria-hidden="true" className="size-5" />
             </span>
-            <span className="text-base font-semibold tracking-tight">Opero</span>
+            <span className="text-base font-semibold tracking-tight">Operado</span>
           </Link>
           <PrimaryNavigation />
         </div>
