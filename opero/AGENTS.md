@@ -4,11 +4,11 @@
 
 ## 1. Project Overview
 
-Work Management System is a personal productivity and workplace information management application.
+Opero is a mobile-first workplace information app for building operators.
 
-The primary objective is to simplify the management of workplace information by transforming spreadsheets, documents, and operational data into structured, searchable, editable interfaces.
+Its primary workflow is to find a building, look up its contractors, services, and contact details, then maintain those records from a phone or desktop.
 
-The initial focus is Excel workbook importing and data management.
+The initial product is a building-centered contractor directory. Existing Excel workbooks are a source for importing the current lists; the app should replace the need to navigate many worksheet tabs during daily use.
 
 The long-term vision is a modular application that centralizes workplace information and provides tools to manage, organize, analyze, and interact with operational data.
 
@@ -84,11 +84,12 @@ src/
 │   └── shared/
 │
 ├── features/
-│   └── spreadsheets/
+│   ├── buildings/
 │       ├── components/
 │       ├── hooks/
 │       ├── lib/
 │       └── types/
+│   └── contractors/
 │
 ├── hooks/
 ├── lib/
@@ -112,29 +113,30 @@ Use Server Components by default. Introduce Client Components only when interact
 
 ## 5. Initial Product Scope
 
-The first major feature is spreadsheet management.
+The first major feature is a contractor directory organized by building.
 
 Expected functionality:
 
-1. Upload Excel workbooks.
-2. Read and inspect workbook contents.
-3. Identify worksheets, columns, and data types.
-4. Validate imported information.
-5. Transform spreadsheet data into structured records.
-6. Display information in an interactive table.
-7. Search, sort, filter, and edit records.
-8. Persist information in PostgreSQL.
-9. Export modified information back to Excel.
+1. Find and select a building quickly.
+2. Browse that building's contractors and the services they provide.
+3. Search contractor and contact information.
+4. View and edit records through phone-friendly interfaces.
+5. Link one contractor to multiple buildings.
+6. Import existing Excel lists into structured records.
+7. Persist information in PostgreSQL when the data model and workflows are established.
+8. Export information to Excel when useful.
 
 Important architectural principle:
 
-**Excel is an import/export format, not the primary database.**
+**Excel is an import/export format, not the daily user interface or primary database.**
 
 Supabase PostgreSQL will eventually serve as the source of truth for structured application data.
 
 Preserve original uploaded workbooks so imported information can be traced back to its source.
 
-Do not assume every uploaded spreadsheet has the same structure. The import system should eventually support different workbook formats and column configurations.
+Do not assume every uploaded spreadsheet has the same structure. The import system should support different workbook formats and column configurations.
+
+Working data-model direction: a contractor can be associated with multiple buildings. Store shared contractor and contact details once; keep building-specific services and notes on the contractor-to-building association. Confirm whether contacts need building-specific overrides before implementing persistence.
 
 ## 6. UI/UX Standards
 
@@ -142,6 +144,11 @@ The application should have a modern, professional business-software aesthetic.
 
 Design priorities:
 
+- Mobile-first layouts. Building operators commonly use the app on phones.
+- Make the building list the primary entry point, with a short path to contractor details.
+- Make search, contact lookup, and editing comfortable on touch screens.
+- Prefer readable lists or cards on small screens; use dense tables only when they remain usable.
+- Use appropriately sized touch targets and avoid horizontal scrolling for primary workflows.
 - Clean and minimal interface.
 - Neutral colour palette.
 - Consistent spacing and typography.
@@ -166,7 +173,7 @@ Avoid:
 - Oversized headings.
 - Decorative elements that reduce usability.
 
-Prioritize usability and information density, particularly for spreadsheet and data-management interfaces.
+Prioritize usability and information density for contractor lookup while keeping mobile readability and touch interaction first.
 
 ## 7. Coding Standards
 
@@ -256,18 +263,17 @@ Ask for clarification when requirements are ambiguous or a decision could materi
 
 ### Current Stage
 
-Application foundation and UI architecture.
+Mobile-first application foundation and building contractor directory.
 
 ### Next Priorities
 
-1. Design the application shell.
-2. Implement sidebar navigation.
-3. Establish typography, spacing, colours, and design tokens.
-4. Build the initial dashboard.
-5. Establish reusable layout components.
-6. Begin spreadsheet import functionality.
+1. Make Buildings the primary route and navigation destination.
+2. Define building, contractor, contact, and building-specific service fields from the current workbook.
+3. Build a mobile-first building list and contractor lookup flow.
+4. Establish phone-friendly contractor editing.
+5. Plan the Excel import mapping after the core records and workflow are clear.
 
-Do not jump ahead to database integration or spreadsheet processing until the initial application foundation is established.
+Do not jump ahead to database integration or spreadsheet processing until the core workflow and data model are established.
 
 ## 11. Working With the Project Owner
 
@@ -287,3 +293,42 @@ When providing instructions, focus on the immediate next step rather than presen
 Explain important decisions briefly, but avoid unnecessary technical explanations.
 
 Do not assume approval for major architectural changes or additional dependencies.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+<!-- BEGIN:nextjs-agent-feedback -->
+
+## Report Next.js feedback
+
+The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+
+During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
+
+- Crashes, hangs, OOMs, or unexpected slowness
+- Incorrect behavior, output, errors, or diagnostics
+- Missing, unclear, or conflicting documentation
+- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
+
+Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
+
+Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
+
+Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+
+<!-- END:nextjs-agent-feedback -->
