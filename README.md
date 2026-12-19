@@ -32,19 +32,18 @@ The project is establishing its application foundation and core workflow. The UI
 
 ```text
 .
+├── AGENTS.md
 ├── README.md
-└── opero/
-    ├── AGENTS.md
-    ├── public/
-    ├── src/
-    │   ├── app/
-    │   ├── components/
-    │   ├── features/
-    │   ├── hooks/
-    │   ├── lib/
-    │   └── types/
-    ├── package.json
-    └── pnpm-lock.yaml
+├── public/
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── features/
+│   ├── hooks/
+│   ├── lib/
+│   └── types/
+├── package.json
+└── pnpm-lock.yaml
 ```
 
 ## Getting started
@@ -52,7 +51,6 @@ The project is establishing its application foundation and core workflow. The UI
 From the repository root:
 
 ```bash
-cd opero
 pnpm install
 pnpm dev
 ```
@@ -68,4 +66,4 @@ Open http://localhost:3000.
 - Preserve source workbook data during future imports.
 - Avoid adding dependencies or integrations before the relevant product stage.
 
-The detailed contributor and agent guidance is in [`opero/AGENTS.md`](opero/AGENTS.md).
+The detailed contributor and agent guidance is in [`AGENTS.md`](AGENTS.md).
