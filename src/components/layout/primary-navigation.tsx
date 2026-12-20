@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Files, LayoutDashboard } from "lucide-react";
+import { Building2, Files } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 const navigationItems = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/", label: "Buildings", icon: Building2 },
   { href: "/workbooks", label: "Workbooks", icon: Files },
 ] as const;
 

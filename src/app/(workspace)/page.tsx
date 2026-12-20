@@ -1,10 +1,5 @@
-export default function DashboardPage() {
-  return (
-    <div className="space-y-2">
-      <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
-      <p className="text-sm text-muted-foreground">
-        A clear overview of your work and workplace information.
-      </p>
-    </div>
-  );
+import { BuildingDirectory } from "@/features/buildings/components/building-directory";
+
+export default function BuildingsPage() {
+  return <BuildingDirectory />;
 }
