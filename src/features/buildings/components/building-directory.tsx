@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Building2, MapPin, Search, X } from "lucide-react";
+import Link from "next/link";
 
 import { sampleBuildings } from "@/features/buildings/lib/sample-buildings";
 
@@ -68,7 +69,11 @@ export function BuildingDirectory() {
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {buildings.map((building) => (
               <li key={building.number}>
-                <article className="group h-full rounded-xl border bg-card p-4 shadow-sm transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md active:translate-y-0 sm:p-5">
+                <Link
+                  href={`/buildings/${building.number}`}
+                  className="group block h-full rounded-xl border bg-card p-4 shadow-sm transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md active:translate-y-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40 sm:p-5"
+                  aria-label={`Open ${building.name}, ${building.number}`}
+                >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-2">
                       <p className="font-mono text-xs font-semibold tracking-wide text-primary">
@@ -100,7 +105,7 @@ export function BuildingDirectory() {
                       {building.totalSquareFeet.toLocaleString()} sq ft
                     </span>
                   </div>
-                </article>
+                </Link>
               </li>
             ))}
           </ul>

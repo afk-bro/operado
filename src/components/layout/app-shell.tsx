@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { PanelsTopLeft } from "lucide-react";
+import { Suspense } from "react";
 import type { ReactNode } from "react";
 
-import { PrimaryNavigation } from "@/components/layout/primary-navigation";
+import {
+  PrimaryNavigation,
+  PrimaryNavigationFallback,
+} from "@/components/layout/primary-navigation";
 
 type AppShellProps = {
   children: ReactNode;
@@ -23,7 +27,9 @@ export function AppShell({ children }: AppShellProps) {
             </span>
             <span className="text-base font-semibold tracking-tight">Operado</span>
           </Link>
-          <PrimaryNavigation />
+          <Suspense fallback={<PrimaryNavigationFallback />}>
+            <PrimaryNavigation />
+          </Suspense>
         </div>
       </aside>
 

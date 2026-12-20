@@ -9,15 +9,14 @@ const navigationItems = [
   { href: "/workbooks", label: "Workbooks", icon: Files },
 ] as const;
 
-export function PrimaryNavigation() {
-  const pathname = usePathname();
-
+function NavigationLinks({ pathname }: { pathname?: string }) {
   return (
     <nav aria-label="Primary navigation" className="mt-4 lg:mt-10">
       <ul className="flex gap-1 overflow-x-auto lg:flex-col">
         {navigationItems.map(({ href, label, icon: Icon }) => {
           const isActive =
-            href === "/" ? pathname === href : pathname.startsWith(href);
+            pathname !== undefined &&
+            (href === "/" ? pathname === href : pathname.startsWith(href));
 
           return (
             <li key={href} className="shrink-0">
@@ -39,4 +38,13 @@ export function PrimaryNavigation() {
       </ul>
     </nav>
   );
+}
+
+export function PrimaryNavigation() {
+  const pathname = usePathname();
+  return <NavigationLinks pathname={pathname} />;
+}
+
+export function PrimaryNavigationFallback() {
+  return <NavigationLinks />;
 }
